@@ -10,12 +10,12 @@
 
 <div align="center">
 
-![Version](https://img.shields.io/badge/version-3.7.6-yellow)
+![Version](https://img.shields.io/badge/version-3.8-yellow)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5.1+-blue)
 ![Windows](https://img.shields.io/badge/Windows-10%2F11-blue)
 ![License](https://img.shields.io/badge/license-Proprietary-red)
 
-**All-in-one configurator for MARIUS controllers — USB Latency Analyzer, HID Telemetry, GameBar fix and more**
+**All-in-one configurator for MARIUS controllers — Controller Setup, USB Latency Analyzer, polling tools and more**
 
 Official Application by [@EODBruz](https://github.com/EODBruz)
 
@@ -41,12 +41,22 @@ iwr -useb https://raw.githubusercontent.com/EODBruz/MARIUS-BOARD-CONFIGURATOR/ma
 
 No downloads, no security prompts — runs instantly and installs itself automatically.
 
-### Method 2: Manual Download
+### Method 2: BAT Launcher
 
 1. Download [Launch_MARIUS.bat](https://github.com/EODBruz/MARIUS-BOARD-CONFIGURATOR/raw/main/Launch_MARIUS.bat)
 2. Double-click the file
 
 The launcher downloads and runs the latest version automatically.
+
+### Method 3: Desktop Shortcut
+
+Created automatically on first run. It launches the installed script at `%APPDATA%\MARIUS\MARIUS.ps1` with no PowerShell window.
+
+### Method 4: Direct Script Download
+
+1. Download `MARIUS.ps1` from [GitHub](https://github.com/EODBruz/MARIUS-BOARD-CONFIGURATOR)
+2. Right-click → **Run with PowerShell**
+3. When prompted press **R** then Enter to run once
 
 ---
 
@@ -68,256 +78,113 @@ iwr -useb https://raw.githubusercontent.com/EODBruz/MARIUS-BOARD-CONFIGURATOR/ma
 
 ### 🎮 Main Menu
 
-The app launches a dark-themed GUI with RGB border animation. Each menu tile shows a name and description. The full list of options:
+A dark-themed GUI with RGB border animation. Press **Escape** to exit.
 
 | Tile | Action |
 |------|--------|
-| **Setup Controller** | Opens [devsetup.mariusheier.com](https://devsetup.mariusheier.com/) — calibrate and configure controller settings and polling rate |
-| **Joystick Tester** | Opens [hardwaretester.com/gamepad](https://hardwaretester.com/gamepad) — test inputs, buttons, and analog stick precision |
+| **Controller Setup** | Calibrate and configure your controller. A switch on the tile picks [Standard](https://devsetup.mariusheier.com/) or [SEIDR (closed beta)](https://devsetup.mariusboard.com/), and the choice is saved |
+| **Joystick Tester** | Opens [hardwaretester.com/gamepad](https://hardwaretester.com/gamepad) — test inputs, buttons and stick precision |
 | **Polling Rate Checker** | Opens the polling rate checker at tools.mariusheier.com |
 | **Firmware Updater** | Opens [update.mariusheier.com](https://update.mariusheier.com/) — update to latest or beta firmware |
-| **USB Latency Analyzer** | Runs the built-in USB chip counter — count hops between your device and CPU |
-| **HORNS** | Opens [horns.fyi](https://horns.fyi/) — an **unofficial** third-party tool to set up your Marius controller (use at your own risk) |
+| **Beta Portal** | Opens [beta.mariusheier.com](https://beta.mariusheier.com/) — enroll in early firmware access |
+| **Marius Toolbox** | Opens the Toolbox submenu |
+| **USB Latency Analyzer** | Shows the path between each input device and your CPU |
 | **Creator Twitter** | Opens [@mariusheier](https://x.com/mariusheier) on X |
-| **Marius Toolbox** | Opens the Toolbox submenu (GameBar Removal, FR33THY Guide, Parasite Guide, Socials) |
-| **Update Script** | Manually triggers a download and install of the latest version |
-| **App Information** | View app details, developer info, and the full license agreement |
+| **Update Script** | Downloads and installs the latest version |
+| **App Information** | App details, developer info and the full license agreement |
 | **Exit** | Closes the application |
 
-### 🧰 Marius Toolbox Submenu
+### 🧰 Marius Toolbox
 
 | Tile | Action |
 |------|--------|
-| **Troubleshooting** | Common issues and solutions for MARIUS controllers — connection drops, overclock conflicts, button problems |
-| **DeepPoll** | Downloads and runs DeepPoll.exe — measures USB polling rate with microsecond precision using kernel-level ETW tracing |
-| **DeepLog** | Downloads and runs DeepLog.exe — logs USB input events with microsecond timestamps for latency analysis |
-| **Beta Portal** | Opens [beta.mariusheier.com](https://beta.mariusheier.com/) — enroll in early firmware access |
-| **Join Marius Discord** | Opens the official Marius community Discord server |
-| **FR33THY Ultimate Optimization Guide** | Opens [FR33THY/Ultimate](https://github.com/FR33THYFR33THY/Ultimate) in app mode — optimise and debloat Windows |
-| **Setup Guide By Parasite** | Legacy option — opens the guide for manually setting up your sticks/controller on X |
-| **EODBruz Socials** | Opens [linktr.ee/EODBruz](https://linktr.ee/EODBruz) — follow the script developer |
-| **GameBar Notification Removal** | Removes the GameBar popup that affects 8K polling rate controllers |
-| **Auto Calibration** | Edit your controller's calibration config (xMin/yMin/xMax/yMax) to yield better stick results |
+| **Auto Calibration** | Edit your controller's calibration config (xMin/yMin/xMax/yMax) for better stick results |
+| **DeepPoll** | Measures USB polling rate with microsecond precision using kernel-level ETW tracing (requires admin) |
+| **DeepLog** | Logs USB input events with microsecond timestamps (requires admin) |
+| **Join Marius Discord** | Opens the Marius community Discord |
+| **Troubleshooting** | Common issues and solutions for MARIUS controllers |
+| **FR33THY Ultimate Optimization Guide** | Opens [FR33THY/Ultimate](https://github.com/FR33THYFR33THY/Ultimate) — optimise and debloat Windows |
+| **Setup Guide By Parasite** | Legacy option — manually set up your sticks/controller |
+| **EODBruz Socials** | Opens [linktr.ee/EODBruz](https://linktr.ee/EODBruz) |
 | **Back** | Returns to the main menu |
 
-All browser-based tiles open in a centered 1200×800 app window using your default Chromium browser.
+### 🔄 Updating
 
-### ℹ️ App Information
-
-Accessible from the main menu. Displays application details including version, developer, platform, and repository. Also contains the full End User License Agreement (EULA). Close with the OK button.
-
-### 🔄 Updater
-
-Updates are triggered manually via the **Update Script** tile in the main menu. When clicked it queries the **GitHub Releases API** for the latest release, downloads it, validates the file size (must be >10 KB), swaps the old script out, and relaunches automatically.
-
-If no `.ps1` asset is attached to the GitHub release, the updater falls back to downloading from the `main` branch and reads the version number directly from the script source.
+Click **Update Script**. The app gets the latest release from the GitHub Releases API, checks the file is larger than 10 KB, swaps it in and relaunches. If the release has no `.ps1` asset, it downloads from the `main` branch instead.
 
 ### 🖥️ Auto Install & Shortcuts
 
-On first run the script:
-1. Copies itself to `%APPDATA%\MARIUS\MARIUS.ps1`
-2. Extracts the embedded MBC icon (`MBC.ico`) to the same folder
-3. Creates a **Desktop shortcut** — launches silently with no PowerShell window
-4. Creates a **Start Menu shortcut** under Programs
-
-Shortcuts are only created once and are not recreated on subsequent runs unless missing.
+On first run the script copies itself to `%APPDATA%\MARIUS\MARIUS.ps1`, extracts the MBC icon, and creates Desktop and Start Menu shortcuts.
 
 ### 🎵 Background Music
 
-The app plays background music on launch. Music is **muted by default** at 38% volume on first run.
-
-- **Speaker icon** (bottom-right of main menu) — click to toggle mute/unmute
-- **Volume slider** — drag left/right to adjust volume live. Changes are saved to `Settings.ini` on mouse release
-- Settings are stored in `%APPDATA%\MARIUS\Settings.ini` and never overwritten by updates — your preferences are always preserved
-- The music file (`MMusic.mp3`) is downloaded once and cached in `%APPDATA%\MARIUS`
-
-### 📊 USB Latency Analyzer V3
-
-The built-in analyzer walks the Windows PnP device tree to count how many USB controller chips sit between each connected input device and the CPU.
-
-**Chip count ratings:**
-
-```
-🟢  0 CHIPS — Direct to CPU        (BEST — lowest latency)
-🟠  1 CHIP  — Through chipset      (GOOD — normal latency)
-🔴  2+ CHIPS — Through USB hub     (AVOID — highest latency)
-```
-
-Click **SCAN USB DEVICES** to scan. Results are colour-coded. The analyzer window is borderless and draggable.
+Music is **muted by default** at 38% volume. Use the speaker icon and slider at the bottom right. Settings are saved to `%APPDATA%\MARIUS\Settings.ini` and kept through updates.
 
 ---
 
-## 🔌 Supported Hardware (USB Analyzer)
+## 📊 USB Latency Analyzer
 
-The analyzer contains an embedded database of known USB controller IDs. Recognized hardware includes:
+Click **USB Latency Analyzer**, then **SCAN USB DEVICES**.
 
-**Intel CPU-integrated** — Ice Lake (10th Gen) through Lunar Lake, with Thunderbolt 3/4/5 (Alpine Ridge through Barlow Ridge)
+```
+🟢  0 CHIPS — Direct to CPU          (BEST — lowest latency)
+🟠  1 CHIP  — Chipset or one hub     (GOOD)
+🔴  2+ CHIPS — Extra hops            (try another port)
+```
 
-**Intel PCH/Chipset** — 100 Series through 800 Series, including Alder Lake, Raptor Lake, and Meteor Lake variants
+The count describes the path to the CPU. It does not measure latency; use DeepPoll to check your actual polling rate.
 
-**AMD CPU-integrated** — Ryzen 1000 (Zen) through Ryzen 9000/Strix Halo (Zen 5), Ryzen 6000/7040 mobile, Steam Deck (VanGogh)
+### Supported Hardware
 
-**AMD Chipset** — X370/X399 through X870/B850 (AM5), X570/B550/A520/X470/B450 (AM4)
+**Intel** — CPU and chipset USB controllers, plus Thunderbolt 3/4/5
 
-**Third-party controllers** — ASMedia ASM1042/1042A/1142/3242, VIA VL805/806, Renesas uPD720201/202
+**AMD** — CPU and chipset USB controllers across Ryzen desktop, mobile and Steam Deck
 
-Unknown Intel or AMD controllers fall back to a generic chipset classification (1 chip).
+**Add-in controllers** — ASMedia, VIA, Renesas and Fresco Logic
+
+Unknown controllers are marked **unverified**, counted as one chip, and shown with their `vendor:device` ID. Please include that ID in a bug report.
+
+**Known limits:** X670/X670E boards chain two chipsets, so some ports show 1 chip when the real path is 2. Add-in cards are always counted as 1 chip.
 
 ---
 
 ## 🌐 Browser Support
 
-Browser tiles open in app mode (no address bar) using the first detected Chromium browser in this order:
-
-| Priority | Browser | App Mode |
-|----------|---------|----------|
-| 1 | Your default browser | ✅ Full app mode |
-| 2 | Google Chrome | ✅ Full app mode |
-| 3 | Microsoft Edge | ✅ Full app mode |
-| 4 | Brave | ✅ Full app mode |
-| 5 | Vivaldi | ✅ Full app mode |
-| 6 | Arc | ✅ Full app mode |
-| 7 | Opera GX | ⚠️ Opens normal window (no app mode) |
-| 8 | Opera | ⚠️ Does not support app mode |
-| — | None found | 🔁 Falls back to Windows default URL handler |
+Browser tiles open in app mode using your default browser if it supports it, otherwise Chrome, Edge, Brave, Vivaldi or Arc. Opera and Opera GX open normal windows. If none is found, the Windows default URL handler is used.
 
 ---
 
 ## 📋 Requirements
 
-- Windows 10 or Windows 11 (PowerShell 5.1 is included by default)
-- Windows 8/8.1/7 require a manual PowerShell 5.1 upgrade
-- No administrator rights required
-- No additional software needed
-
----
-
-## 📥 All Installation Methods
-
-### Method 1: One-Liner
-
-```powershell
-iwr -useb https://raw.githubusercontent.com/EODBruz/MARIUS-BOARD-CONFIGURATOR/main/MARIUS.ps1 | iex
-```
-
-No files to download, no security warnings, always gets the latest version, auto-installs to `%APPDATA%\MARIUS` and creates Desktop and Start Menu shortcuts.
-
-### Method 2: BAT Launcher
-
-1. Download `Launch_MARIUS.bat` from [GitHub](https://github.com/EODBruz/MARIUS-BOARD-CONFIGURATOR)
-2. Double-click it
-
-Downloads and runs the latest version automatically. No PowerShell commands needed.
-
-### Method 3: Desktop Shortcut
-
-Created automatically on first run. The shortcut launches the installed script at `%APPDATA%\MARIUS\MARIUS.ps1` silently with no PowerShell window.
-
-### Method 4: Direct Script Download
-
-1. Download `MARIUS.ps1` from [GitHub](https://github.com/EODBruz/MARIUS-BOARD-CONFIGURATOR)
-2. Right-click → **Run with PowerShell**
-3. When prompted press **R** then Enter to run once
-
----
-
-## 🔄 Updating
-
-Click **Update Script** from the main menu to check for and install the latest version. The app downloads the latest release from GitHub, validates it, swaps it in, and relaunches automatically.
-
----
-
-## 🎯 Usage
-
-### Main Menu
-
-Launch the app using any method above. The GUI opens with a dark background and animated RGB border. Click any tile to use that feature. Press **Escape** to exit.
-
-### USB Latency Analyzer
-
-1. Click **USB Latency Analyzer** from the main menu
-2. Click **SCAN USB DEVICES**
-3. Results appear colour-coded by chip count — green for direct CPU connection, orange for chipset, red for hub
-
-### HID Telemetry Diagnostic Tool
-
-1. Click **Marius Toolbox** from the main menu
-2. Click **HID Telemetry Diagnostic Tool**
-3. The tool will open in your default Chromium browser
-
-### GameBar Notification Removal
-
-Click **Marius Toolbox** → **GameBar Notification Removal** to suppress the Windows GameBar popup that appears with high polling rate controllers. No restart required.
-
-### Manual Update
-
-Click **Update Script** from the main menu to download and install the latest version from GitHub. The app will relaunch automatically once the update is complete.
-
-### App Information
-
-Click **App Information** from the main menu to view the application details and full license agreement.
-
----
-
-## 📊 Understanding USB Latency
-
-Each "chip" is a hop in the USB chain between your device and the CPU:
-
-```
-0 CHIPS:  Device → [CPU]                        ✅ Lowest latency
-1 CHIP:   Device → [CHIPSET] → [CPU]            ⚠️  Normal latency
-2+ CHIPS: Device → [HUB] → [CHIPSET] → [CPU]   ❌ Highest latency
-```
-
-### Example Results
-
-```
-● 0 CHIPS — DIRECT TO CPU (1 device)
-   └─ Wireless Controller
-      Raphael/Granite Ridge USB 3.1 | Ryzen 7000/9000 (AM5)
-
-● 1 CHIP — THROUGH CHIPSET (4 devices)
-   └─ G300s Optical Gaming Mouse
-      600 Series USB 3.2 | X670/B650 (AM5)
-
-● 2+ CHIPS — THROUGH HUB (1 device)
-   └─ SteelSeries Keyboard
-      2 chips | 1 hub(s)
-```
-
-### Optimization Tips
-
-For competitive gaming, move your mouse and keyboard to 0-chip ports where possible. Avoid USB hubs for gaming peripherals. Rear I/O ports are usually better than front panel ports — check your motherboard manual for "CPU-connected" USB ports. Try different rear panel ports and rescan to compare.
+- Windows 10 or 11 (PowerShell 5.1 included)
+- Windows 8/8.1/7 need a manual PowerShell 5.1 upgrade
+- Administrator rights only for DeepPoll and DeepLog
 
 ---
 
 ## 🔧 Troubleshooting
 
-### Execution Policy Error
+**Execution policy error** — use the one-liner or BAT launcher.
 
-Use Method 1 (one-liner) or Method 2 (BAT launcher) — they bypass execution policy automatically. If you must run the `.ps1` directly, press **R** at the security prompt.
+**Script won't run** — check `$PSVersionTable.PSVersion` is 5.1 or higher.
 
-### Script Won't Run
+**Analyzer shows no devices** — make sure they're plugged in and working, then try running as administrator.
 
-Check your PowerShell version:
+**Browser doesn't open** — install a Chromium browser for app-mode windows.
 
-```powershell
-$PSVersionTable.PSVersion
-```
+**Update not appearing** — check your connection. If it still fails, uninstall and reinstall with the one-liner. Never use letters in version numbers.
 
-Must be 5.1 or higher. Windows 10 and 11 include this by default.
+**GameBar popup fix from an older version** — v3.8 no longer includes it or its restore option. If you applied it and want GameBar back, run the restore from your old version before updating.
 
-### USB Analyzer Shows No Devices
+### Reporting a bug
 
-Make sure devices are plugged in and working. The analyzer only detects input devices (mice, keyboards, controllers). Try running as administrator if devices are still missing.
+Please include:
 
-### Browser Doesn't Open
-
-The script searches for Chromium browsers in the order listed under Browser Support. If none are found it falls back to the Windows default URL handler. Install any Chromium browser if you want app-mode windows.
-
-### Update Not Appearing
-
-Check your internet connection. The updater queries the GitHub Releases API — if no `.ps1` asset is attached to the release it falls back to reading the version from the `main` branch directly. If updates are still failing, run the uninstaller and reinstall cleanly using the one-liners above. Never use letters in version numbers.
+1. Script version and Windows version
+2. CPU and motherboard or laptop model
+3. What you clicked, what happened, and a screenshot
+4. For analyzer issues: the port used, any hub or dock, and the `vendor:device` ID if shown
+5. `update.log` and `Settings.ini` from `%APPDATA%\MARIUS`
 
 ---
 
@@ -331,122 +198,111 @@ Check your internet connection. The updater queries the GitHub Releases API — 
 
 ## 📝 Files in This Repo
 
-- `MARIUS.ps1` — Main script (v3.7.5). Auto-installs, auto-updates, creates shortcuts, contains embedded MBC icon and full USB device database
-- `MARIUS_Uninstall.ps1` — Removes all files, shortcuts, and folders cleanly
-- `Launch_MARIUS.bat` — Double-click launcher, no PowerShell commands needed
+- `MARIUS.ps1` — Main script (v3.8) with embedded MBC icon and USB controller database
+- `MARIUS_Uninstall.ps1` — Removes all files, shortcuts and folders
+- `Launch_MARIUS.bat` — Double-click launcher
 - `README.md` — This file
 - `logo.png` — MARIUS logo
-- `Title.png` — Title banner displayed inside the app
-- `MMusic.mp3` — Background music file, downloaded and cached to `%APPDATA%\MARIUS` on first run
-- `controller-telemetry.html` — HID Telemetry Diagnostic Tool (downloaded fresh from GitHub each launch, no local file needed)
-
-> **Note:** `Settings.ini` is generated locally in `%APPDATA%\MARIUS` on first run and is never overwritten by updates. It stores your music enabled/muted state and volume level.
+- `Title.png` — Title banner shown inside the app
+- `MMusic.mp3` — Background music, cached to `%APPDATA%\MARIUS` on first run
 
 ---
 
 ## ❓ FAQ
 
 **"Security warning — Do you want to run this script?"**
-Normal for downloaded PowerShell scripts. Press **R** to run once. Use the one-liner or BAT launcher to avoid this entirely.
+Normal for downloaded PowerShell scripts. Press **R** to run once, or use the one-liner or BAT launcher.
 
 **"Is this safe?"**
-Yes. The script is open source — read every line on GitHub. It requires no admin rights, makes no system changes beyond creating a shortcut and copying itself to `%APPDATA%\MARIUS`, and only reads USB device information from the Windows PnP device tree.
-
-**"Where is the script installed?"**
-`%APPDATA%\MARIUS\MARIUS.ps1`. The Desktop and Start Menu shortcuts point here.
-
-**"How do I completely uninstall?"**
-
-```powershell
-iwr -useb https://raw.githubusercontent.com/EODBruz/MARIUS-BOARD-CONFIGURATOR/main/MARIUS_Uninstall.ps1 | iex
-```
-
-Nothing is left behind.
-
-**"My device isn't recognised by the USB analyzer."**
-The database covers all major Intel, AMD, and common third-party USB controllers. Unrecognised Intel or AMD controllers are classified as chipset (1 chip) by default. Open a GitHub issue with your controller's Vendor ID and Device ID if you'd like it added.
+The script is open source, so you can read every line on GitHub. It installs itself to `%APPDATA%\MARIUS` and creates shortcuts. DeepPoll and DeepLog download separate programs and ask for admin rights.
 
 **"Is this an official app?"**
-Yes. This is an official application developed and maintained by @EODBruz. Only versions from the official GitHub repository are considered official. Do not use modified or third-party copies.
+Yes, developed and maintained by @EODBruz. Only versions from the official GitHub repository are official.
 
 ---
 
 ## 📋 Changelog
 
+### v3.8
+- **Controller Setup** — Setup Controller and SEIDR are now one tile with a Standard / SEIDR switch that remembers your choice
+- **Beta Portal** moved from the Marius Toolbox to the main menu, below Firmware Updater
+- **Marius Toolbox** moved above USB Latency Analyzer
+- Removed **GameBar Notification Removal** and all related code
+- Removed the **HORNS** tile
+- **USB Latency Analyzer:**
+  - Identical controllers are listed separately, and one controller is no longer listed twice
+  - Hubs are detected by driver and USB class instead of by name
+  - Faster device tree scan
+  - Many more Intel, AMD and add-in controller IDs
+  - Unknown controllers are marked unverified and show their ID
+  - Clearer chip count wording
+- Script cleanup and settings save hardening
+
 ### v3.7.7
-- Replaced **Setup Guide By Parasite** on the main menu with **HORNS** (horns.fyi) — an unofficial third-party tool, use at your own risk
-- Moved the Parasite guide into the Marius Toolbox as a legacy option for setting up controllers manually
+- Replaced **Setup Guide By Parasite** on the main menu with **HORNS** (horns.fyi), an unofficial third-party tool
+- Moved the Parasite guide into the Marius Toolbox as a legacy option
 - Added **EODBruz Socials** to Marius Toolbox
-- Removed **Uninstall HIDUSBF** from Marius Toolbox
-- Removed **HID Telemetry Diagnostic Tool** from Marius Toolbox
+- Removed **Uninstall HIDUSBF** and **HID Telemetry Diagnostic Tool** from Marius Toolbox
 
 ### v3.7.6
-- Added **Uninstall HIDUSBF** to Marius Toolbox — cleanly removes the HIDUSBF driver and related files
-- Auto Calibration stick buttons expanded from ±10/±20 to ±2/±5/±10/±20 for finer adjustment
-- Fixed a bug in the USB Latency Analyzer where devices behind a hub were never detected — hub-connected devices now correctly show under "2+ Chips"
-- Marius Toolbox reordered for quicker access to Auto Calibration and Beta Portal
-- USB Latency Analyzer tile re-enabled
+- Added **Uninstall HIDUSBF** to Marius Toolbox
+- Auto Calibration stick buttons expanded to ±2/±5/±10/±20
+- Fixed devices behind a hub never being detected in the USB Latency Analyzer
+- Reordered Marius Toolbox
+- Re-enabled the USB Latency Analyzer tile
 
 ### v3.7.5
-- **Auto Calibration out of Beta** — Auto Calibration is now a full release feature, Beta label removed
-- **Added DeepLog** — new Marius Toolbox option that downloads and runs DeepLog.exe, logging USB input events with microsecond timestamps for latency analysis
-- **DeepPoll & DeepLog auto-update** — both tools now check the GitHub releases API on launch and automatically re-download if a newer version is available or if the local exe has been replaced
-- **Tool version tracking moved to Settings.ini** — version and file size for DeepPoll and DeepLog are now stored cleanly in the existing Settings.ini instead of separate files
+- **Auto Calibration** is now a full release feature
+- Added **DeepLog**
+- DeepPoll and DeepLog now auto-update from GitHub releases
+- Tool version tracking moved to `Settings.ini`
 
 ### v3.7.4
 - General improvements and stability updates
-- Added **Auto Calibration (Beta)** — new tool in Marius Toolbox allowing you to load, edit, and save your controller's calibration config (xMin/yMin/xMax/yMax) to yield better stick results
+- Added **Auto Calibration (Beta)**
 
 ### v3.7.3
-- Added **DeepPoll** from MARIUS — launches in a separate CMD window outside the app to avoid administrator permission conflicts
+- Added **DeepPoll**, launched in a separate window to avoid admin permission conflicts
 
 ### v3.7.2
-- Fixed music player double-start bug — background music was being triggered twice on launch (once during startup and again when the GUI appeared), causing the MP3 to restart and overlap itself
-- Music now starts exactly once, cleanly, after the main window is shown
+- Fixed background music starting twice on launch
 
 ### v3.7.1
-- Fixed volume slider not aligning correctly with the speaker icon in the bottom bar
-- Removed RGB glowing outline appearing around the speaker icon
-- Fixed Troubleshooting window RGB border flickering/repeating instead of cycling smoothly
-- Removed X close button from Troubleshooting window — close with OK or Escape
-- Credits text in the bottom bar shifted slightly to the right
+- Fixed volume slider alignment
+- Removed the RGB glow around the speaker icon
+- Fixed Troubleshooting window RGB border flickering
+- Removed the X button from Troubleshooting (close with OK or Escape)
+- Shifted the credits text
 
 ### v3.7
-- Added **Background Music** — plays automatically on launch (muted by default at 38% volume). Toggle and adjust with the speaker icon and volume slider in the bottom bar
-- Added **volume slider** to the main menu bottom bar — drag to set volume live, saves to `Settings.ini` without overwriting your custom settings
-- Added **Troubleshooting** to Marius Toolbox — in-app guide covering common controller issues (overclock conflicts, disconnects, connection failures, button bugs)
-- Added **DeepPoll** to Marius Toolbox — links to [tools.mariusheier.com/deeppoll](https://tools.mariusheier.com/deeppoll) for kernel-level ETW polling rate measurement. A native built-in polling rate tool is planned for a future version
-- Feedback if you dont like the music tab please message me on twitter @eodbruz
+- Added **Background Music** with mute button and volume slider
+- Added **Troubleshooting** and **DeepPoll** to Marius Toolbox
 
 ### v3.6
-- Added **HID Telemetry Diagnostic Tool** to Marius Toolbox — advanced diagnostic tool by [@TheQuest818](https://github.com/TheQuest818)
-- Moved **USB Latency Analyzer** back to the main menu for quicker access
-- Added **Join Marius Discord** tile to Marius Toolbox
-- Updated Marius Toolbox description to reflect new contents
-- **Removed silent auto-updater** — updates are now manual only via the **Update Script** button in the main menu
+- Added **HID Telemetry Diagnostic Tool** by [@TheQuest818](https://github.com/TheQuest818)
+- Moved **USB Latency Analyzer** back to the main menu
+- Added **Join Marius Discord**
+- Removed the silent auto-updater; updates are manual via **Update Script**
 
 ### v3.5
 - General updates and improvements
 
 ### v3.4
-- Added **App Information** tile to main menu — displays app details, developer info, and full EULA
-- Moved **Beta Portal** from main menu into the **Marius Toolbox** submenu
-- Added **Beta Portal** tile to Marius Toolbox (above FR33THY Guide)
-- Updated RGB border animation speed across all windows
-- Added full **End User License Agreement** (EULA) embedded in-app
-- Copyright updated — official application by @EODBruz
+- Added **App Information** with full EULA
+- Moved **Beta Portal** into the Marius Toolbox
+- Updated RGB border animation speed
 
 ### v3.3
-- Added **FR33THY Ultimate Optimization Guide** tile to Marius Toolbox — opens in app mode (no browser chrome)
-- Fixed **RGB border animation** not cycling in the Marius Toolbox window
-- Resized Marius Toolbox window to be more compact
+- Added **FR33THY Ultimate Optimization Guide**
+- Fixed the RGB border not cycling in the Marius Toolbox
+- Made the Marius Toolbox window more compact
 
 ### v3.2
-- Added **Marius Toolbox** submenu (USB Latency Analyzer + GameBar Removal in one place)
-- Improved auto-updater fallback logic for releases without `.ps1` assets
+- Added the **Marius Toolbox** submenu
+- Improved updater fallback for releases without `.ps1` assets
 
 ### v3.1
-- Initial public release with USB Latency Analyzer V3, auto-updater, and embedded MBC icon
+- Initial public release with USB Latency Analyzer V3, auto-updater and embedded MBC icon
 
 ---
 
